@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comedy Books</title>
+  <link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.css">
+  <script src="./bootstrap-5.3.7-dist/js/bootstrap.bundle.js"></script>
+  <style>
+    .star {
+      font-size: 1.5rem;
+      color: gray;
+      cursor: pointer;
+    }
+    .star.selected {
+      color: gold;
+    }
+    .book-img {
+      width: 180px;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .cart-container {
+      position: fixed;
+      top: 15px;
+      right: 25px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    .cart-icon {
+      width: 50px;
+    }
+    .cart-badge {
+      position: absolute;
+      top: 0px;
+      right: -5px;
+      background: red;
+      color: white;
+      font-size: 14px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cart Icon -->
+<div class="cart-container" data-bs-toggle="modal" data-bs-target="#cartModal">
+  <img src="logo/logo.webp" class="cart-icon" alt="Cart">
+  <span class="cart-badge" id="cartCount">0</span>
+</div>
+
+<div class="container mt-4">
+  <h3 class="text-center bg-primary text-white py-2 fst-italic">Comedy Books</h3>
+
+  <!-- Book 1 -->
+  <div class="card shadow-sm p-3 mb-4" data-price="220" data-title="The Comedy of Errors">
+    <div class="row g-3">
+      <div class="col-md-4 text-center">
+        <img src="Comedy Book img/82356.jpg" class="img-fluid book-img" alt="The Comedy of Errors">
+      </div>
+      <div class="col-md-8">
+        <h4>The Comedy of Errors</h4>
+        <p class="fst-italic text-secondary mb-1">by William Shakespeare</p>
+        <p class="text-muted mb-1">Price: <strong class="price">₹220</strong></p>
+        <p>The authoritative edition of The Comedy of Errors from The Folger Shakespeare Library...</p>
+
+        <!-- Star Rating -->
+        <div class="rating mb-3">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="d-flex align-items-center mb-3">
+          <button class="btn btn-secondary btn-sm me-2 minusBtn">-</button>
+          <span class="bookCount fs-5">1</span>
+          <button class="btn btn-secondary btn-sm ms-2 plusBtn">+</button>
+        </div>
+
+        <!-- Buttons -->
+        <button class="btn btn-success me-2 addToCartBtn">Add to Cart</button>
+        <button class="btn btn-warning">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 2 -->
+  <div class="card shadow-sm p-3 mb-4" data-price="100" data-title="Sick in the Head">
+    <div class="row g-3">
+      <div class="col-md-4 text-center">
+        <img src="Comedy Book img/23834688.jpg" class="img-fluid book-img" alt="Sick in the Head">
+      </div>
+      <div class="col-md-8">
+        <h4>Sick in the Head: Conversations About Life and Comedy</h4>
+        <p class="fst-italic text-secondary mb-1">by Judd Apatow</p>
+        <p class="text-muted mb-1">Price: <strong class="price">₹100</strong></p>
+        <p>Before becoming one of the most successful filmmakers in Hollywood, Judd Apatow was the original comedy nerd.</p>
+
+        <div class="rating mb-3">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+
+        <div class="d-flex align-items-center mb-3">
+          <button class="btn btn-secondary btn-sm me-2 minusBtn">-</button>
+          <span class="bookCount fs-5">1</span>
+          <button class="btn btn-secondary btn-sm ms-2 plusBtn">+</button>
+        </div>
+
+        <button class="btn btn-success me-2 addToCartBtn">Add to Cart</button>
+        <button class="btn btn-warning">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book 3 -->
+  <div class="card shadow-sm p-3 mb-4" data-price="400" data-title="Comedy Comedy Comedy Drama">
+    <div class="row g-3">
+      <div class="col-md-4 text-center">
+        <img src="Comedy Book img/57851735.jpg" class="img-fluid book-img" alt="Comedy Comedy Comedy Drama">
+      </div>
+      <div class="col-md-8">
+        <h4>Comedy Comedy Comedy Drama</h4>
+        <p class="fst-italic text-secondary mb-1">by Dan Simmons</p>
+        <p class="text-muted mb-1">Price: <strong class="price">₹400</strong></p>
+        <p>In this hilarious, heartfelt memoir, the star opens up about the highs and lows of showbiz...</p>
+
+        <div class="rating mb-3">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>
+
+        <div class="d-flex align-items-center mb-3">
+          <button class="btn btn-secondary btn-sm me-2 minusBtn">-</button>
+          <span class="bookCount fs-5">1</span>
+          <button class="btn btn-secondary btn-sm ms-2 plusBtn">+</button>
+        </div>
+
+        <button class="btn btn-success me-2 addToCartBtn">Add to Cart</button>
+        <button class="btn btn-warning">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Cart Modal -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Your Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul id="cartItems" class="list-group"></ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary">Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+  <div id="cartToast" class="toast align-items-center text-bg-success border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body">✅ Book added to cart!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Notification Sound -->
+<audio id="cartSound" src="cart-sound.mp3" preload="auto"></audio>
+
+<script>
+  let cart = [];
+  const cartBadge = document.getElementById("cartCount");
+  const cartItemsList = document.getElementById("cartItems");
+  const cartToastEl = document.getElementById("cartToast");
+  const cartToast = new bootstrap.Toast(cartToastEl, { delay: 2000 });
+  const cartSound = document.getElementById("cartSound");
+
+  function renderCart() {
+    cartItemsList.innerHTML = "";
+    cart.forEach((item, index) => {
+      let li = document.createElement("li");
+      li.className = "list-group-item d-flex justify-content-between align-items-center";
+      li.innerHTML = `
+        ${item.title} (x${item.quantity}) - ₹${item.price * item.quantity}
+        <button class="btn btn-danger btn-sm removeBtn">Remove</button>
+      `;
+      li.querySelector(".removeBtn").addEventListener("click", () => {
+        cart.splice(index, 1);
+        updateCartCount();
+        renderCart();
+      });
+      cartItemsList.appendChild(li);
+    });
+  }
+
+  function updateCartCount() {
+    let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartBadge.textContent = totalCount;
+  }
+
+  document.querySelectorAll('.card').forEach(card => {
+    let countDisplay = card.querySelector('.bookCount');
+    let priceDisplay = card.querySelector('.price');
+    let basePrice = parseInt(card.getAttribute('data-price'));
+    let title = card.getAttribute('data-title');
+    let count = 1;
+
+    function updatePrice() {
+      priceDisplay.textContent = "₹" + (basePrice * count);
+    }
+
+    card.querySelector('.plusBtn').addEventListener('click', () => {
+      count++;
+      countDisplay.textContent = count;
+      updatePrice();
+    });
+
+    card.querySelector('.minusBtn').addEventListener('click', () => {
+      if (count > 1) {
+        count--;
+        countDisplay.textContent = count;
+        updatePrice();
+      }
+    });
+
+    card.querySelector('.addToCartBtn').addEventListener('click', () => {
+      let existing = cart.find(item => item.title === title);
+      if (existing) {
+        existing.quantity += count;
+      } else {
+        cart.push({ title, price: basePrice, quantity: count });
+      }
+      updateCartCount();
+      renderCart();
+
+      // ✅ Show toast
+      cartToast.show();
+
+      // ✅ Play sound
+      cartSound.currentTime = 0;
+      cartSound.play().catch(err => console.log("Sound play blocked:", err));
+    });
+
+    // Star rating
+    let stars = card.querySelectorAll('.star');
+    let currentRating = 0;
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        let value = parseInt(star.getAttribute('data-value'));
+        currentRating = currentRating === value ? value - 1 : value;
+        stars.forEach(s => {
+          s.classList.toggle('selected', parseInt(s.getAttribute('data-value')) <= currentRating);
+        });
+      });
+    });
+  });
+</script>
+
+<div class="text-center mt-4">
+  <a href="List.html" class="btn btn-primary">Back to Home</a>
+</div>
+
+</body>
+</html>

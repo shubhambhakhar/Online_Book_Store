@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Shubham Book Store</title>
+<link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.min.css">
+<style>
+body { background: linear-gradient(135deg,#6a11cb,#2575fc); height:100vh; display:flex; justify-content:center; align-items:center;}
+.card { width:100%; max-width:400px; border-radius:15px; padding:40px; box-shadow:0 10px 25px rgba(0,0,0,0.3);}
+.card h2 { color:#2575fc; font-weight:700; text-align:center; margin-bottom:30px; }
+.btn-primary { background-color:#2575fc; border:none; }
+.btn-primary:hover { background-color:#6a11cb; }
+a { color:#2575fc; }
+</style>
+</head>
+<body>
+
+<div class="card bg-white">
+<h2>Login</h2>
+<form onsubmit="return loginRedirect()">
+    <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" required>
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+</form>
+<p class="text-center mt-3">Don't have an account? <a href="register.html">Register</a></p>
+</div>
+
+<script>
+function loginRedirect() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if(user && email === user.email && password === user.password){
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "index.html";
+    } else {
+        alert("Invalid email or password!");
+    }
+    return false;
+}
+</script>
+
+<script src="./bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

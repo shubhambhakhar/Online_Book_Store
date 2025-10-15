@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Book Store</title>
+<link rel="stylesheet" href="./bootstrap-5.3.7-dist/css/bootstrap.css">
+<style>
+    /* Reusable card hover effect */
+    .custom-card {
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+    .custom-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        border-color: #0d6efd; /* Dark blue border on hover */
+    }
+
+    /* Simple Header Title */
+    .simple-text {
+        font-size: 3rem;
+        font-weight: bold;
+        color: orange; /* You can change color */
+    }
+</style>
+</head>
+
+<body style="background: linear-gradient(135deg, #0d6efd, #6610f2); color: white;">
+
+<!-- Check if logged in -->
+<script>
+if (!localStorage.getItem('isLoggedIn')) {
+    alert("Please login first!");
+    window.location.href = "login.html";
+}
+</script>
+
+<!-- Header Section -->
+<header class="py-5 text-center shadow-lg" style="background: linear-gradient(135deg, #0d6efd, #6f42c1); color: white; position: relative;">
+    <h1 class="simple-text">Online Bookstore</h1>
+    <h2 class="fw-light">Shubham Book Store</h2>
+    <!-- Logout Button -->
+    <div class="mt-3 position-absolute top-0 end-0 p-3">
+        <button class="btn btn-danger btn-lg shadow" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<script>
+function logout() {
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+<!-- Book Categories -->
+<section class="py-5" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); color: #212529;">
+    <div class="container">
+        <h2 class="text-center mb-4 display-5 fw-semibold text-primary">Book Categories</h2>
+        <div class="row text-center">
+            <div class="col-md-3 mb-3">
+                <div class="p-4 rounded-4 bg-white h-100 shadow custom-card">
+                    <h4 class="fw-bold text-primary">Action</h4>
+                    <p class="lead text-muted">Dive into thrilling adventures, heroic battles, and non-stop excitement.</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="p-4 rounded-4 bg-white h-100 shadow custom-card">
+                    <h4 class="fw-bold text-danger">Horror</h4>
+                    <p class="lead text-muted">Experience spine-chilling stories that will keep you up at night.</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="p-4 rounded-4 bg-white h-100 shadow custom-card">
+                    <h4 class="fw-bold text-warning">Comedy</h4>
+                    <p class="lead text-muted">Laugh out loud with these hilarious and witty reads.</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="p-4 rounded-4 bg-white h-100 shadow custom-card">
+                    <h4 class="fw-bold text-info">ગુજરાતી નવલકથાઓ</h4>
+                    <p class="lead text-muted">ગુજરાતી સાહિત્યમાં નવલકથાનો મહત્વપૂર્ણ સ્થાન છે.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- New Arrivals -->
+<section class="py-5" style="background: linear-gradient(135deg, #dee2e6, #f8f9fa); color: #212529;">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold text-primary">New Arrivals</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <div class="p-3 bg-white rounded-4 shadow custom-card">
+                    <h5 class="fw-bold">ગુજરાતી કવિતા અને ગઝલ</h5>
+                    <p class="text-muted">ગુજરાતી કવિતા અને ગઝલ બંને ભાષાના સુંદર સાહિત્યિક પ્રકારે છે.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-3 bg-white rounded-4 shadow custom-card">
+                    <h5 class="fw-bold">हिंदी उपन्यास</h5>
+                    <p class="text-muted">हिंदी साहित्य में उपन्यास का महत्वपूर्ण स्थान है।</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-3 bg-white rounded-4 shadow custom-card">
+                    <h5 class="fw-bold">History</h5>
+                    <p class="text-muted">History is the systematic study of the past, focusing primarily on the human past.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="py-5" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #212529;">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold text-primary">Best Sellers</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <div class="p-3 bg-white text-dark rounded-4 shadow custom-card">
+                    <h5 class="fw-bold">ગુજરાતી નવલકથાઓ</h5>
+                    <p>ગુજરાતી સાહિત્યમાં નવલકથાઓનું વિશેષ સ્થાન છે.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-3 bg-white text-dark rounded-4 shadow custom-card">
+                    <h5 class="fw-bold">Action</h5>
+                    <p>An action book is a type of story that focuses on fast-paced and exciting events.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-3 bg-white text-dark rounded-4 shadow custom-card">
+                    <h5 class="fw-bold">History</h5>
+                    <p>History analyses and interprets evidence to construct narratives about what happened.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mb-4">
+        <a href="list.html" class="btn btn-warning btn-lg fw-bold shadow">📚 View Book List</a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center py-3 mt-4 shadow-lg" style="background: linear-gradient(135deg, #0d6efd, #6610f2); color: white;">
+    <p class="mb-0">© 2025 Shubham Book Store. All rights reserved.</p>
+</footer>
+
+<script src="./bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
